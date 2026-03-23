@@ -254,7 +254,13 @@ export const jsxDecorator = (
 
     const sourceJsx = mdxToJsx(storyJsx);
 
-    const rendered = renderJsx(sourceJsx, options);
+    let rendered;
+    try {
+      rendered = renderJsx(sourceJsx, options);
+    } catch (e) {
+      logger.error('Error converting component to string', e);
+    }
+
     if (rendered && jsx.current !== rendered) {
       emitTransformCode(rendered, context);
       jsx.current = rendered;
